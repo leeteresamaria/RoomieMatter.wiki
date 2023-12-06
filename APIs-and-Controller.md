@@ -2,15 +2,15 @@
 RoomieMatter's backend is built with Firebase Functions. Firebase functions can only be called from an app registered with Firebase because every Firebase function expects a Firebase authentication token (different than a Google oAuth token). 
 
 These functions fall into one of the following categories:
-- [Chat API](https://github.com/leeteresamaria/RoomieMatter/wiki/_new#chat-api) (includes interactions with OpenAI API) ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/f3e71b3203c7f28b767173bfc7f4fae5533e8f2c/Server/functions/chat.js))
+- [Chat API](https://github.com/leeteresamaria/RoomieMatter/wiki/APIs-and-Controller#chat-api) (includes interactions with OpenAI API) ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/f3e71b3203c7f28b767173bfc7f4fae5533e8f2c/Server/functions/chat.js))
 - Calendar API (includes interactions with Google Calendar API) ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/f3e71b3203c7f28b767173bfc7f4fae5533e8f2c/Server/functions/calendar.js))
 - Room API ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/f3e71b3203c7f28b767173bfc7f4fae5533e8f2c/Server/functions/rooms.js))
 - Status API ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/f3e71b3203c7f28b767173bfc7f4fae5533e8f2c/Server/functions/status.js))
 
 ## Chat API
 The Chat API is responsible for handling what happens after the user sends a chat or gets the chat history
-- Send Chat ([source code](https://github.com/AlexMaskeny/RoomieMatter/blob/b8c5986f33beeeb7ca176cf653651f03121e94a9/Server/functions/chat.js#L717-L924))
-- Get Chats ([source code](https://github.com/AlexMaskeny/RoomieMatter/blob/b8c5986f33beeeb7ca176cf653651f03121e94a9/Server/functions/chat.js#L926-L1036))
+- [Send Chat](https://github.com/leeteresamaria/RoomieMatter/wiki/APIs-and-Controller#send-chat) ([source code](https://github.com/AlexMaskeny/RoomieMatter/blob/b8c5986f33beeeb7ca176cf653651f03121e94a9/Server/functions/chat.js#L717-L924))
+- [Get Chats](https://github.com/leeteresamaria/RoomieMatter/wiki/APIs-and-Controller#get-chats) ([source code](https://github.com/AlexMaskeny/RoomieMatter/blob/b8c5986f33beeeb7ca176cf653651f03121e94a9/Server/functions/chat.js#L926-L1036))
 
 ### Send Chat
 Function Identifier: `sendChat`
