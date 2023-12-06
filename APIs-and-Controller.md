@@ -9,8 +9,8 @@ These functions fall into one of the following categories:
 
 ## Chat API
 The Chat API is responsible for handling what happens after the user sends a chat or gets the chat history
-- [Send Chat](https://github.com/leeteresamaria/RoomieMatter/wiki/APIs-and-Controller#send-chat) ([source code](https://github.com/AlexMaskeny/RoomieMatter/blob/b8c5986f33beeeb7ca176cf653651f03121e94a9/Server/functions/chat.js#L717-L924))
-- [Get Chats](https://github.com/leeteresamaria/RoomieMatter/wiki/APIs-and-Controller#get-chats) ([source code](https://github.com/AlexMaskeny/RoomieMatter/blob/b8c5986f33beeeb7ca176cf653651f03121e94a9/Server/functions/chat.js#L926-L1036))
+- [Send Chat](https://github.com/leeteresamaria/RoomieMatter/wiki/APIs-and-Controller#send-chat) ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/chat.js#L717-L924)
+- [Get Chats](https://github.com/leeteresamaria/RoomieMatter/wiki/APIs-and-Controller#get-chats) ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/chat.js#L926-L1036))
 
 ### Send Chat
 Function Identifier: `sendChat`
@@ -88,3 +88,28 @@ A **Chat** consists of the following:
 
 #### Example
 The [ChatStore.swift](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Client/RoomieMatter/Sources/Screens/Chat/ChatStore.swift) file contains a few examples of using this function.
+
+## Calendar API 
+The Calendar API is how RoomieMatter communicates with the Google Calendar API. Functions in this API are called by both the client (in the case of a manual invocation of a Google Calendar function) or by the server (in the case that GPT decides to call a Google Calendar function)
+
+There are two main ways that RoomieMatter uses Google Calendar: Chores and Events. Below are their corresponding Firebase functions.
+
+**Chores**
+- Get Chore ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/calendar.js#L514-L535))
+- Get Chores ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/calendar.js#L545-L618))
+- Add Chore ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/calendar.js#L631-L711))
+- Edit Chore ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/calendar.js#L722-L801))
+- Complete Chore ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/calendar.js#L810-L870))
+- Delete Chore ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/calendar.js#L877-L912))
+
+**Events**
+- Get Events ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/calendar.js#L922-L961))
+- Add Event ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/calendar.js#L971-L1029))
+- Edit Event ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/calendar.js#L1039-L1115))
+- Delete Event ([source code](https://github.com/leeteresamaria/RoomieMatter/blob/a5782fb84b3cfe28f9cfd8844e4991d01248258e/Server/functions/calendar.js#L1122-L1143))
+
+### Get Chore 
+#### Request Parameters
+| Key        | Type   | Description      | Required? |
+| ---------- | ------ | ---------------- | --------- |
+| token | Google oAuth Token | Used to trigger the Google Calendar API | Required | 
